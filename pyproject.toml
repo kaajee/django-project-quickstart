@@ -1,0 +1,35 @@
+[project]
+name = "django-quickstart"
+version = "0.1.0"
+description = "Interactive CLI that scaffolds a new Django project from kaajee/django-project-template."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "kevin" }]
+keywords = ["django", "scaffold", "cli", "template", "uv"]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13",
+    "questionary>=2.0",
+]
+
+[project.scripts]
+django-quickstart = "django_quickstart.cli:app"
+
+[project.urls]
+Template = "https://github.com/kaajee/django-project-template"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/django_quickstart"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
